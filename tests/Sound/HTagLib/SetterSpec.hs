@@ -2,11 +2,12 @@
 
 module Sound.HTagLib.SetterSpec (spec) where
 
-import Sound.HTagLib
-import Sound.HTagLib.Test.Util
 import System.Directory (copyFile, getTemporaryDirectory)
 import System.FilePath (takeFileName, (</>))
 import Test.Hspec
+
+import Sound.HTagLib
+import Sound.HTagLib.Test.Util
 
 spec :: Spec
 spec =

@@ -1,8 +1,9 @@
 module Sound.HTagLib.GetterSpec (spec) where
 
+import Test.Hspec
+
 import Sound.HTagLib
 import Sound.HTagLib.Test.Util
-import Test.Hspec
 
 spec :: Spec
 spec =

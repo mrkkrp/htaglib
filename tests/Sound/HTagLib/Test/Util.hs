@@ -11,8 +11,9 @@ module Sound.HTagLib.Test.Util
 where
 
 import Data.Maybe (fromJust)
-import Sound.HTagLib
 import Test.Hspec
+
+import Sound.HTagLib
 
 data AudioTags = AudioTags
   { atFileName :: FilePath,

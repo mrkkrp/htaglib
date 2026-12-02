@@ -55,6 +55,7 @@ import Data.Text.Encoding (decodeUtf8, encodeUtf8)
 import Foreign
 import Foreign.C.String
 import Foreign.C.Types
+
 import Sound.HTagLib.Type qualified as T
 
 data TagLibFile
@@ -70,7 +71,8 @@ newtype FileId = FileId (Ptr TagLibFile)
 ----------------------------------------------------------------------------
 -- Misc
 
-foreign import ccall unsafe "taglib/tag_c.h taglib_set_string_management_enabled"
+foreign import ccall unsafe
+  "taglib/tag_c.h taglib_set_string_management_enabled"
   c_taglib_set_string_management_enabled :: CInt -> IO ()
 
 -- File API
@@ -159,7 +161,8 @@ foreign import ccall unsafe "taglib/tag_c.h taglib_audioproperties_channels"
 ----------------------------------------------------------------------------
 -- Special convenience ID3v2 functions
 
-foreign import ccall unsafe "taglib/tag_c.h taglib_id3v2_set_default_text_encoding"
+foreign import ccall unsafe
+  "taglib/tag_c.h taglib_id3v2_set_default_text_encoding"
   c_taglib_id3v2_set_default_text_encoding :: CInt -> IO ()
 
 ----------------------------------------------------------------------------
@@ -331,7 +334,7 @@ getStrValue getStr (FileId ptr) = do
   return (decodeUtf8 result)
 
 getIntValue ::
-  (Integral a) =>
+  Integral a =>
   -- | How to get a value from the resource
   (Ptr TagLibTag -> IO a) ->
   -- | File ID
@@ -357,7 +360,7 @@ setStrValue setStr str (FileId ptr) = do
     setStr tag cstr
 
 setIntValue ::
-  (Integral a) =>
+  Integral a =>
   -- | Setting routine
   (Ptr TagLibTag -> a -> IO ()) ->
   -- | New value
@@ -370,7 +373,7 @@ setIntValue setUInt int (FileId ptr) = do
   setUInt tag (maybe 0 fromIntegral int)
 
 getIntProperty ::
-  (Integral a) =>
+  Integral a =>
   -- | How to get a value from the resource
   (Ptr TagLibProperties -> IO a) ->
   -- | File ID
@@ -383,5 +386,5 @@ getIntProperty getInt (FileId ptr) = do
   return (fromIntegral value)
 
 -- | Convert a Haskell enumeration to a C enumeration (an integer).
-enumToCInt :: (Enum a) => a -> CInt
+enumToCInt :: Enum a => a -> CInt
 enumToCInt = fromIntegral . fromEnum
