@@ -33,6 +33,7 @@ module Sound.HTagLib.Getter
 where
 
 import Control.Monad.IO.Class
+
 import Sound.HTagLib.Internal qualified as I
 import Sound.HTagLib.Type
 
@@ -55,7 +56,7 @@ instance Applicative TagGetter where
 --
 -- Throws 'HTagLibException'.
 getTags ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Path to audio file
   FilePath ->
   -- | Getter
@@ -67,7 +68,7 @@ getTags path = execGetter path Nothing
 -- | This is essentially the same as 'getTags', but allows us to explicitly
 -- choose the file type (see 'FileType').
 getTags' ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Path to audio file
   FilePath ->
   -- | Type of audio file
@@ -81,7 +82,7 @@ getTags' path t = execGetter path (Just t)
 -- | This is the most general way to read meta data from a file. 'getTags'
 -- and 'getTags'' are just wrappers around the function.
 execGetter ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Path to audio file
   FilePath ->
   -- | Type of audio file (if known)
