@@ -34,24 +34,15 @@ flag dev
   default: False
   manual: True
 
-library
-  exposed-modules: Sound.HTagLib
-  other-modules:
-    Sound.HTagLib.Getter
-    Sound.HTagLib.Internal
-    Sound.HTagLib.Setter
-    Sound.HTagLib.Type
-
+common shared
   default-language: GHC2021
-  extra-libraries: tag_c
   build-depends:
-    base >=4.15 && <5,
-    bytestring >=0.9 && <0.13,
-    text >=1 && <2.2,
+    base >=4.15 && <5
+
+  ghc-options: -Wall
 
   if flag(dev)
     ghc-options:
-      -Wall
       -Werror
       -Wredundant-constraints
       -Wpartial-fields
@@ -59,11 +50,24 @@ library
       -haddock
       -Winvalid-haddock
   else
-    ghc-options:
-      -O2
-      -Wall
+    ghc-options: -O2
+
+library
+  import: shared
+  exposed-modules: Sound.HTagLib
+  other-modules:
+    Sound.HTagLib.Getter
+    Sound.HTagLib.Internal
+    Sound.HTagLib.Setter
+    Sound.HTagLib.Type
+
+  extra-libraries: tag_c
+  build-depends:
+    bytestring >=0.9 && <0.13,
+    text >=1 && <2.2,
 
 test-suite tests
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   build-tool-depends: hspec-discover:hspec-discover >=2 && <3
@@ -73,24 +77,8 @@ test-suite tests
     Sound.HTagLib.SetterSpec
     Sound.HTagLib.Test.Util
 
-  default-language: GHC2021
   build-depends:
-    base >=4.15 && <5,
     directory >=1.2 && <1.4,
     filepath >=1.4 && <2,
     hspec >=2 && <3,
     htaglib,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
